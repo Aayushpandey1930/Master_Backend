@@ -10,26 +10,29 @@
 <body>
     <div class="main w-full min-h-screen bg-zinc-900"></div>
     <div class="form px-10 py-5 w-full rounded-md text-white">
-        <form action="">
-            <input class="block w-full rounded-md outline-none px-5 py-2 bg-zinc-800" type="text" placeholder="Title goes here">
-            <textarea class="block w-full rounded-md outline-none mt-2 px-5 py-2 bg-zinc-800 resize-none" placeholder="Write your task"></textarea>
+        <form action="/create" method="POST"> 
+            <input class="block w-full rounded-md outline-none px-5 py-2 bg-zinc-800" type="text" placeholder="Title goes here" name="title">
+            <textarea 
+                class="block w-full rounded-md outline-none mt-2 px-5 py-2 bg-zinc-800 resize-none" 
+                placeholder="Write your task" 
+                name="description">
+           </textarea>
             <input class="block bg-blue-500 mt-4 px-5 py-2 text-white rounded-md" type="submit" value="Create task">
         </form>
     </div>
-    <div class=" task flex gap-3 flex-wrap p-10"> 
-        <div class = "task w-72 hidden px-3 py-4 rounded-md bg-zinc-800"> 
-            <h1 class="text-white text-3xl tracking-tighter">Some task goes here</h1>
+    <div class=" tasks flex gap-3 flex-wrap p-10"> 
+        <% if(files.length > 0) { %>
+        <% files.forEach(function(val) { %>
+            <div class = "task w-72  px-3 py-4 rounded-md bg-zinc-800"> 
+            <h1 class="text-white text-3xl tracking-tighter">
+                <%= val %>
+            </h1>
             <a class="text-blue-500 hover:text-blue-400 inline-block mt-3" href="">Read more.</a>
         </div>
-        <div class = "task w-72 hidden px-3 py-4 rounded-md bg-zinc-800"> 
-            <h1 class="text-white text-3xl tracking-tighter">Some task goes here</h1>
-            <a class="text-blue-500 hover:text-blue-400 inline-block mt-3" href="">Read more.</a>
-        </div>
-        <div class = "task w-72 hidden px-3 py-4 rounded-md bg-zinc-800"> 
-            <h1 class="text-white text-3xl tracking-tighter">Some task goes here</h1>
-            <a class="text-blue-500 hover:text-blue-400 inline-block mt-3" href="">Read more.</a>
-        </div>
-        <div class="text-zinc-400 ">NO task yet..</div>
+        <% }) %>
+        <% } else { %>
+            <h3 class="text-zinc-400 ">NO task yet..</h3>
+        <% } %>
     </div>
     <script src="/javascript.js"></script>
 </body>
