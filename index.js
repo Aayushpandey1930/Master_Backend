@@ -10,9 +10,8 @@ app.set("view engine", "ejs");
 
  app.get("/", function(req, res)  {
         fs.readdir(`./files`, (err, files) => {
-              console.log(files);
+              res.render("index",{files: files});
         })
-        res.render("index");
  });
 
  app.listen(3000, function() {
