@@ -20,14 +20,11 @@ app.set("view engine", "ejs");
 
   app.post("/create", function(req, res) {
     fs.writeFile(
-        `./files/${req.body.title.split(" ").join("-")}.txt`,
-        req.body.description,
-        (err) => {
+        `./files/${req.body.title.split(" ").join("-")}.txt`,req.body.description,(err) => {
             if (err) {
                 console.error(err);
                 return res.status(500).send("Error creating file");
             }
-
             res.redirect("/");
         }
     );
